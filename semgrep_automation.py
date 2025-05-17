@@ -3,8 +3,6 @@ import sys
 import os
 from semgrep_to_html import *
 
-
-
 def run_semgrep(target_path, ruleset="auto", json_file="semgrep_results.json"):
     if not os.path.exists(target_path):
         print(f"[✗] Error: Path '{target_path}' does not exist.")
@@ -30,10 +28,6 @@ def run_semgrep(target_path, ruleset="auto", json_file="semgrep_results.json"):
         print(e.stderr)
     except Exception as ex:
         print(f"[✗] Unexpected error: {ex}")
-
-
-
-
 
 
 
