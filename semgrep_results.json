@@ -1,0 +1,705 @@
+{
+    "version": "1.117.0",
+    "results": [
+        {
+            "check_id": "python.django.security.injection.command.command-injection-os-system.command-injection-os-system",
+            "path": "vuln_app.py",
+            "start": {
+                "line": 14,
+                "col": 5,
+                "offset": 258
+            },
+            "end": {
+                "line": 15,
+                "col": 35,
+                "offset": 324
+            },
+            "extra": {
+                "message": "Request data detected in os.system. This could be vulnerable to a command injection and should be avoided. If this must be done, use the 'subprocess' module instead and pass the arguments as a list. See https://owasp.org/www-community/attacks/Command_Injection for more information.",
+                "metadata": {
+                    "cwe": [
+                        "CWE-78: Improper Neutralization of Special Elements used in an OS Command ('OS Command Injection')"
+                    ],
+                    "owasp": [
+                        "A01:2017 - Injection",
+                        "A03:2021 - Injection"
+                    ],
+                    "references": [
+                        "https://owasp.org/www-community/attacks/Command_Injection"
+                    ],
+                    "category": "security",
+                    "technology": [
+                        "django"
+                    ],
+                    "cwe2022-top25": true,
+                    "cwe2021-top25": true,
+                    "subcategory": [
+                        "vuln"
+                    ],
+                    "likelihood": "MEDIUM",
+                    "impact": "HIGH",
+                    "confidence": "MEDIUM",
+                    "license": "Semgrep Rules License v1.0. For more details, visit semgrep.dev/legal/rules-license",
+                    "vulnerability_class": [
+                        "Command Injection"
+                    ],
+                    "source": "https://semgrep.dev/r/python.django.security.injection.command.command-injection-os-system.command-injection-os-system",
+                    "shortlink": "https://sg.run/Gen2"
+                },
+                "severity": "ERROR",
+                "fingerprint": "requires login",
+                "lines": "requires login",
+                "validation_state": "NO_VALIDATOR",
+                "engine_kind": "OSS"
+            }
+        },
+        {
+            "check_id": "python.flask.security.injection.os-system-injection.os-system-injection",
+            "path": "vuln_app.py",
+            "start": {
+                "line": 15,
+                "col": 5,
+                "offset": 294
+            },
+            "end": {
+                "line": 15,
+                "col": 35,
+                "offset": 324
+            },
+            "extra": {
+                "message": "User data detected in os.system. This could be vulnerable to a command injection and should be avoided. If this must be done, use the 'subprocess' module instead and pass the arguments as a list.",
+                "metadata": {
+                    "cwe": [
+                        "CWE-78: Improper Neutralization of Special Elements used in an OS Command ('OS Command Injection')"
+                    ],
+                    "owasp": [
+                        "A01:2017 - Injection",
+                        "A03:2021 - Injection"
+                    ],
+                    "references": [
+                        "https://owasp.org/www-community/attacks/Command_Injection"
+                    ],
+                    "category": "security",
+                    "technology": [
+                        "flask"
+                    ],
+                    "cwe2022-top25": true,
+                    "cwe2021-top25": true,
+                    "subcategory": [
+                        "audit"
+                    ],
+                    "likelihood": "MEDIUM",
+                    "impact": "HIGH",
+                    "confidence": "MEDIUM",
+                    "license": "Semgrep Rules License v1.0. For more details, visit semgrep.dev/legal/rules-license",
+                    "vulnerability_class": [
+                        "Command Injection"
+                    ],
+                    "source": "https://semgrep.dev/r/python.flask.security.injection.os-system-injection.os-system-injection",
+                    "shortlink": "https://sg.run/4xzz"
+                },
+                "severity": "ERROR",
+                "fingerprint": "requires login",
+                "lines": "requires login",
+                "validation_state": "NO_VALIDATOR",
+                "engine_kind": "OSS"
+            }
+        },
+        {
+            "check_id": "python.lang.security.dangerous-system-call.dangerous-system-call",
+            "path": "vuln_app.py",
+            "start": {
+                "line": 15,
+                "col": 5,
+                "offset": 294
+            },
+            "end": {
+                "line": 15,
+                "col": 35,
+                "offset": 324
+            },
+            "extra": {
+                "message": "Found user-controlled data used in a system call. This could allow a malicious actor to execute commands. Use the 'subprocess' module instead, which is easier to use without accidentally exposing a command injection vulnerability.",
+                "metadata": {
+                    "source-rule-url": "https://bandit.readthedocs.io/en/latest/plugins/b605_start_process_with_a_shell.html",
+                    "cwe": [
+                        "CWE-78: Improper Neutralization of Special Elements used in an OS Command ('OS Command Injection')"
+                    ],
+                    "owasp": [
+                        "A01:2017 - Injection",
+                        "A03:2021 - Injection"
+                    ],
+                    "references": [
+                        "https://semgrep.dev/docs/cheat-sheets/python-command-injection/"
+                    ],
+                    "asvs": {
+                        "control_id": "5.2.4 Dyanmic Code Execution Features",
+                        "control_url": "https://github.com/OWASP/ASVS/blob/master/4.0/en/0x13-V5-Validation-Sanitization-Encoding.md#v52-sanitization-and-sandboxing-requirements",
+                        "section": "V5: Validation, Sanitization and Encoding Verification Requirements",
+                        "version": "4"
+                    },
+                    "category": "security",
+                    "technology": [
+                        "python"
+                    ],
+                    "confidence": "MEDIUM",
+                    "cwe2022-top25": true,
+                    "cwe2021-top25": true,
+                    "subcategory": [
+                        "vuln"
+                    ],
+                    "likelihood": "HIGH",
+                    "impact": "HIGH",
+                    "license": "Semgrep Rules License v1.0. For more details, visit semgrep.dev/legal/rules-license",
+                    "vulnerability_class": [
+                        "Command Injection"
+                    ],
+                    "source": "https://semgrep.dev/r/python.lang.security.dangerous-system-call.dangerous-system-call",
+                    "shortlink": "https://sg.run/k0W7"
+                },
+                "severity": "ERROR",
+                "fingerprint": "requires login",
+                "lines": "requires login",
+                "validation_state": "NO_VALIDATOR",
+                "engine_kind": "OSS"
+            }
+        },
+        {
+            "check_id": "python.flask.security.audit.directly-returned-format-string.directly-returned-format-string",
+            "path": "vuln_app.py",
+            "start": {
+                "line": 16,
+                "col": 5,
+                "offset": 329
+            },
+            "end": {
+                "line": 16,
+                "col": 32,
+                "offset": 356
+            },
+            "extra": {
+                "message": "Detected Flask route directly returning a formatted string. This is subject to cross-site scripting if user input can reach the string. Consider using the template engine instead and rendering pages with 'render_template()'.",
+                "metadata": {
+                    "cwe": [
+                        "CWE-79: Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting')"
+                    ],
+                    "owasp": [
+                        "A07:2017 - Cross-Site Scripting (XSS)",
+                        "A03:2021 - Injection"
+                    ],
+                    "category": "security",
+                    "technology": [
+                        "flask"
+                    ],
+                    "references": [
+                        "https://owasp.org/Top10/A03_2021-Injection"
+                    ],
+                    "cwe2022-top25": true,
+                    "cwe2021-top25": true,
+                    "subcategory": [
+                        "vuln"
+                    ],
+                    "likelihood": "HIGH",
+                    "impact": "MEDIUM",
+                    "confidence": "MEDIUM",
+                    "license": "Semgrep Rules License v1.0. For more details, visit semgrep.dev/legal/rules-license",
+                    "vulnerability_class": [
+                        "Cross-Site-Scripting (XSS)"
+                    ],
+                    "source": "https://semgrep.dev/r/python.flask.security.audit.directly-returned-format-string.directly-returned-format-string",
+                    "shortlink": "https://sg.run/Zv6o"
+                },
+                "severity": "WARNING",
+                "fingerprint": "requires login",
+                "lines": "requires login",
+                "validation_state": "NO_VALIDATOR",
+                "engine_kind": "OSS"
+            }
+        },
+        {
+            "check_id": "python.django.security.injection.sql.sql-injection-using-db-cursor-execute.sql-injection-db-cursor-execute",
+            "path": "vuln_app.py",
+            "start": {
+                "line": 21,
+                "col": 5,
+                "offset": 435
+            },
+            "end": {
+                "line": 25,
+                "col": 26,
+                "offset": 631
+            },
+            "extra": {
+                "message": "User-controlled data from a request is passed to 'execute()'. This could lead to a SQL injection and therefore protected information could be leaked. Instead, use django's QuerySets, which are built with query parameterization and therefore not vulnerable to sql injection. For example, you could use `Entry.objects.filter(date=2006)`.",
+                "metadata": {
+                    "cwe": [
+                        "CWE-89: Improper Neutralization of Special Elements used in an SQL Command ('SQL Injection')"
+                    ],
+                    "owasp": [
+                        "A01:2017 - Injection",
+                        "A03:2021 - Injection"
+                    ],
+                    "references": [
+                        "https://docs.djangoproject.com/en/3.0/topics/security/#sql-injection-protection"
+                    ],
+                    "category": "security",
+                    "technology": [
+                        "django"
+                    ],
+                    "cwe2022-top25": true,
+                    "cwe2021-top25": true,
+                    "subcategory": [
+                        "vuln"
+                    ],
+                    "likelihood": "MEDIUM",
+                    "impact": "HIGH",
+                    "confidence": "MEDIUM",
+                    "license": "Semgrep Rules License v1.0. For more details, visit semgrep.dev/legal/rules-license",
+                    "vulnerability_class": [
+                        "SQL Injection"
+                    ],
+                    "source": "https://semgrep.dev/r/python.django.security.injection.sql.sql-injection-using-db-cursor-execute.sql-injection-db-cursor-execute",
+                    "shortlink": "https://sg.run/qx7y"
+                },
+                "severity": "WARNING",
+                "fingerprint": "requires login",
+                "lines": "requires login",
+                "validation_state": "NO_VALIDATOR",
+                "engine_kind": "OSS"
+            }
+        },
+        {
+            "check_id": "python.django.security.injection.tainted-sql-string.tainted-sql-string",
+            "path": "vuln_app.py",
+            "start": {
+                "line": 24,
+                "col": 13,
+                "offset": 553
+            },
+            "end": {
+                "line": 24,
+                "col": 65,
+                "offset": 605
+            },
+            "extra": {
+                "message": "Detected user input used to manually construct a SQL string. This is usually bad practice because manual construction could accidentally result in a SQL injection. An attacker could use a SQL injection to steal or modify contents of the database. Instead, use a parameterized query which is available by default in most database engines. Alternatively, consider using the Django object-relational mappers (ORM) instead of raw SQL queries.",
+                "metadata": {
+                    "cwe": [
+                        "CWE-915: Improperly Controlled Modification of Dynamically-Determined Object Attributes"
+                    ],
+                    "owasp": [
+                        "A08:2021 - Software and Data Integrity Failures"
+                    ],
+                    "references": [
+                        "https://docs.djangoproject.com/en/3.0/topics/security/#sql-injection-protection"
+                    ],
+                    "category": "security",
+                    "technology": [
+                        "django"
+                    ],
+                    "subcategory": [
+                        "audit"
+                    ],
+                    "impact": "LOW",
+                    "likelihood": "MEDIUM",
+                    "confidence": "LOW",
+                    "license": "Semgrep Rules License v1.0. For more details, visit semgrep.dev/legal/rules-license",
+                    "vulnerability_class": [
+                        "Mass Assignment"
+                    ],
+                    "source": "https://semgrep.dev/r/python.django.security.injection.tainted-sql-string.tainted-sql-string",
+                    "shortlink": "https://sg.run/PbZp"
+                },
+                "severity": "ERROR",
+                "fingerprint": "requires login",
+                "lines": "requires login",
+                "validation_state": "NO_VALIDATOR",
+                "engine_kind": "OSS"
+            }
+        },
+        {
+            "check_id": "python.flask.security.injection.tainted-sql-string.tainted-sql-string",
+            "path": "vuln_app.py",
+            "start": {
+                "line": 24,
+                "col": 13,
+                "offset": 553
+            },
+            "end": {
+                "line": 24,
+                "col": 65,
+                "offset": 605
+            },
+            "extra": {
+                "message": "Detected user input used to manually construct a SQL string. This is usually bad practice because manual construction could accidentally result in a SQL injection. An attacker could use a SQL injection to steal or modify contents of the database. Instead, use a parameterized query which is available by default in most database engines. Alternatively, consider using an object-relational mapper (ORM) such as SQLAlchemy which will protect your queries.",
+                "metadata": {
+                    "cwe": [
+                        "CWE-704: Incorrect Type Conversion or Cast"
+                    ],
+                    "owasp": [
+                        "A01:2017 - Injection",
+                        "A03:2021 - Injection"
+                    ],
+                    "references": [
+                        "https://docs.sqlalchemy.org/en/14/core/tutorial.html#using-textual-sql",
+                        "https://www.tutorialspoint.com/sqlalchemy/sqlalchemy_quick_guide.htm",
+                        "https://docs.sqlalchemy.org/en/14/core/tutorial.html#using-more-specific-text-with-table-expression-literal-column-and-expression-column"
+                    ],
+                    "category": "security",
+                    "technology": [
+                        "sqlalchemy",
+                        "flask"
+                    ],
+                    "subcategory": [
+                        "vuln"
+                    ],
+                    "impact": "MEDIUM",
+                    "likelihood": "MEDIUM",
+                    "confidence": "MEDIUM",
+                    "license": "Semgrep Rules License v1.0. For more details, visit semgrep.dev/legal/rules-license",
+                    "vulnerability_class": [
+                        "Improper Validation"
+                    ],
+                    "source": "https://semgrep.dev/r/python.flask.security.injection.tainted-sql-string.tainted-sql-string",
+                    "shortlink": "https://sg.run/JxZj"
+                },
+                "severity": "ERROR",
+                "fingerprint": "requires login",
+                "lines": "requires login",
+                "validation_state": "NO_VALIDATOR",
+                "engine_kind": "OSS"
+            }
+        },
+        {
+            "check_id": "python.lang.security.audit.formatted-sql-query.formatted-sql-query",
+            "path": "vuln_app.py",
+            "start": {
+                "line": 25,
+                "col": 5,
+                "offset": 610
+            },
+            "end": {
+                "line": 25,
+                "col": 26,
+                "offset": 631
+            },
+            "extra": {
+                "message": "Detected possible formatted SQL query. Use parameterized queries instead.",
+                "metadata": {
+                    "owasp": [
+                        "A01:2017 - Injection",
+                        "A03:2021 - Injection"
+                    ],
+                    "cwe": [
+                        "CWE-89: Improper Neutralization of Special Elements used in an SQL Command ('SQL Injection')"
+                    ],
+                    "references": [
+                        "https://stackoverflow.com/questions/775296/mysql-parameterized-queries"
+                    ],
+                    "category": "security",
+                    "technology": [
+                        "python"
+                    ],
+                    "cwe2022-top25": true,
+                    "cwe2021-top25": true,
+                    "subcategory": [
+                        "audit"
+                    ],
+                    "likelihood": "LOW",
+                    "impact": "HIGH",
+                    "confidence": "LOW",
+                    "license": "Semgrep Rules License v1.0. For more details, visit semgrep.dev/legal/rules-license",
+                    "vulnerability_class": [
+                        "SQL Injection"
+                    ],
+                    "source": "https://semgrep.dev/r/python.lang.security.audit.formatted-sql-query.formatted-sql-query",
+                    "shortlink": "https://sg.run/EkWw"
+                },
+                "severity": "WARNING",
+                "fingerprint": "requires login",
+                "lines": "requires login",
+                "validation_state": "NO_VALIDATOR",
+                "engine_kind": "OSS"
+            }
+        },
+        {
+            "check_id": "python.sqlalchemy.security.sqlalchemy-execute-raw-query.sqlalchemy-execute-raw-query",
+            "path": "vuln_app.py",
+            "start": {
+                "line": 25,
+                "col": 5,
+                "offset": 610
+            },
+            "end": {
+                "line": 25,
+                "col": 26,
+                "offset": 631
+            },
+            "extra": {
+                "message": "Avoiding SQL string concatenation: untrusted input concatenated with raw SQL query can result in SQL Injection. In order to execute raw query safely, prepared statement should be used. SQLAlchemy provides TextualSQL to easily used prepared statement with named parameters. For complex SQL composition, use SQL Expression Language or Schema Definition Language. In most cases, SQLAlchemy ORM will be a better option.",
+                "metadata": {
+                    "cwe": [
+                        "CWE-89: Improper Neutralization of Special Elements used in an SQL Command ('SQL Injection')"
+                    ],
+                    "owasp": [
+                        "A01:2017 - Injection",
+                        "A03:2021 - Injection"
+                    ],
+                    "references": [
+                        "https://docs.sqlalchemy.org/en/14/core/tutorial.html#using-textual-sql",
+                        "https://www.tutorialspoint.com/sqlalchemy/sqlalchemy_quick_guide.htm",
+                        "https://docs.sqlalchemy.org/en/14/core/tutorial.html#using-more-specific-text-with-table-expression-literal-column-and-expression-column"
+                    ],
+                    "category": "security",
+                    "technology": [
+                        "sqlalchemy"
+                    ],
+                    "cwe2022-top25": true,
+                    "cwe2021-top25": true,
+                    "subcategory": [
+                        "audit"
+                    ],
+                    "likelihood": "LOW",
+                    "impact": "HIGH",
+                    "confidence": "LOW",
+                    "license": "Semgrep Rules License v1.0. For more details, visit semgrep.dev/legal/rules-license",
+                    "vulnerability_class": [
+                        "SQL Injection"
+                    ],
+                    "source": "https://semgrep.dev/r/python.sqlalchemy.security.sqlalchemy-execute-raw-query.sqlalchemy-execute-raw-query",
+                    "shortlink": "https://sg.run/2b1L"
+                },
+                "severity": "ERROR",
+                "fingerprint": "requires login",
+                "lines": "requires login",
+                "validation_state": "NO_VALIDATOR",
+                "engine_kind": "OSS"
+            }
+        },
+        {
+            "check_id": "python.flask.security.injection.subprocess-injection.subprocess-injection",
+            "path": "vuln_app.py",
+            "start": {
+                "line": 34,
+                "col": 14,
+                "offset": 842
+            },
+            "end": {
+                "line": 34,
+                "col": 58,
+                "offset": 886
+            },
+            "extra": {
+                "message": "Detected user input entering a `subprocess` call unsafely. This could result in a command injection vulnerability. An attacker could use this vulnerability to execute arbitrary commands on the host, which allows them to download malware, scan sensitive data, or run any command they wish on the server. Do not let users choose the command to run. In general, prefer to use Python API versions of system commands. If you must use subprocess, use a dictionary to allowlist a set of commands.",
+                "metadata": {
+                    "category": "security",
+                    "technology": [
+                        "flask"
+                    ],
+                    "owasp": [
+                        "A01:2017 - Injection",
+                        "A03:2021 - Injection"
+                    ],
+                    "cwe": [
+                        "CWE-78: Improper Neutralization of Special Elements used in an OS Command ('OS Command Injection')"
+                    ],
+                    "references": [
+                        "https://semgrep.dev/docs/cheat-sheets/python-command-injection/"
+                    ],
+                    "confidence": "HIGH",
+                    "cwe2022-top25": true,
+                    "cwe2021-top25": true,
+                    "subcategory": [
+                        "vuln"
+                    ],
+                    "likelihood": "HIGH",
+                    "impact": "MEDIUM",
+                    "license": "Semgrep Rules License v1.0. For more details, visit semgrep.dev/legal/rules-license",
+                    "vulnerability_class": [
+                        "Command Injection"
+                    ],
+                    "source": "https://semgrep.dev/r/python.flask.security.injection.subprocess-injection.subprocess-injection",
+                    "shortlink": "https://sg.run/5gW3"
+                },
+                "severity": "ERROR",
+                "fingerprint": "requires login",
+                "lines": "requires login",
+                "validation_state": "NO_VALIDATOR",
+                "engine_kind": "OSS"
+            }
+        },
+        {
+            "check_id": "python.lang.security.dangerous-subprocess-use.dangerous-subprocess-use",
+            "path": "vuln_app.py",
+            "start": {
+                "line": 34,
+                "col": 38,
+                "offset": 866
+            },
+            "end": {
+                "line": 34,
+                "col": 45,
+                "offset": 873
+            },
+            "extra": {
+                "message": "Detected subprocess function 'check_output' with user controlled data. A malicious actor could leverage this to perform command injection. You may consider using 'shlex.escape()'.",
+                "metadata": {
+                    "owasp": [
+                        "A01:2017 - Injection",
+                        "A03:2021 - Injection"
+                    ],
+                    "cwe": [
+                        "CWE-78: Improper Neutralization of Special Elements used in an OS Command ('OS Command Injection')"
+                    ],
+                    "asvs": {
+                        "control_id": "5.3.8 OS Command Injection",
+                        "control_url": "https://github.com/OWASP/ASVS/blob/master/4.0/en/0x13-V5-Validation-Sanitization-Encoding.md#v53-output-encoding-and-injection-prevention-requirements",
+                        "section": "V5: Validation, Sanitization and Encoding Verification Requirements",
+                        "version": "4"
+                    },
+                    "references": [
+                        "https://stackoverflow.com/questions/3172470/actual-meaning-of-shell-true-in-subprocess",
+                        "https://docs.python.org/3/library/subprocess.html",
+                        "https://docs.python.org/3/library/shlex.html",
+                        "https://semgrep.dev/docs/cheat-sheets/python-command-injection/"
+                    ],
+                    "category": "security",
+                    "technology": [
+                        "python"
+                    ],
+                    "confidence": "MEDIUM",
+                    "cwe2022-top25": true,
+                    "cwe2021-top25": true,
+                    "subcategory": [
+                        "vuln"
+                    ],
+                    "likelihood": "MEDIUM",
+                    "impact": "HIGH",
+                    "license": "Semgrep Rules License v1.0. For more details, visit semgrep.dev/legal/rules-license",
+                    "vulnerability_class": [
+                        "Command Injection"
+                    ],
+                    "source": "https://semgrep.dev/r/python.lang.security.dangerous-subprocess-use.dangerous-subprocess-use",
+                    "shortlink": "https://sg.run/NWxp"
+                },
+                "severity": "ERROR",
+                "fingerprint": "requires login",
+                "lines": "requires login",
+                "validation_state": "NO_VALIDATOR",
+                "engine_kind": "OSS"
+            }
+        },
+        {
+            "check_id": "python.lang.security.audit.subprocess-shell-true.subprocess-shell-true",
+            "path": "vuln_app.py",
+            "start": {
+                "line": 34,
+                "col": 53,
+                "offset": 881
+            },
+            "end": {
+                "line": 34,
+                "col": 57,
+                "offset": 885
+            },
+            "extra": {
+                "message": "Found 'subprocess' function 'check_output' with 'shell=True'. This is dangerous because this call will spawn the command using a shell process. Doing so propagates current shell settings and variables, which makes it much easier for a malicious actor to execute commands. Use 'shell=False' instead.",
+                "fix": "False",
+                "metadata": {
+                    "source-rule-url": "https://bandit.readthedocs.io/en/latest/plugins/b602_subprocess_popen_with_shell_equals_true.html",
+                    "owasp": [
+                        "A01:2017 - Injection",
+                        "A03:2021 - Injection"
+                    ],
+                    "cwe": [
+                        "CWE-78: Improper Neutralization of Special Elements used in an OS Command ('OS Command Injection')"
+                    ],
+                    "references": [
+                        "https://stackoverflow.com/questions/3172470/actual-meaning-of-shell-true-in-subprocess",
+                        "https://docs.python.org/3/library/subprocess.html"
+                    ],
+                    "category": "security",
+                    "technology": [
+                        "python"
+                    ],
+                    "cwe2022-top25": true,
+                    "cwe2021-top25": true,
+                    "subcategory": [
+                        "secure default"
+                    ],
+                    "likelihood": "HIGH",
+                    "impact": "LOW",
+                    "confidence": "MEDIUM",
+                    "license": "Semgrep Rules License v1.0. For more details, visit semgrep.dev/legal/rules-license",
+                    "vulnerability_class": [
+                        "Command Injection"
+                    ],
+                    "source": "https://semgrep.dev/r/python.lang.security.audit.subprocess-shell-true.subprocess-shell-true",
+                    "shortlink": "https://sg.run/J92w"
+                },
+                "severity": "ERROR",
+                "fingerprint": "requires login",
+                "lines": "requires login",
+                "validation_state": "NO_VALIDATOR",
+                "engine_kind": "OSS"
+            }
+        },
+        {
+            "check_id": "python.flask.security.audit.debug-enabled.debug-enabled",
+            "path": "vuln_app.py",
+            "start": {
+                "line": 39,
+                "col": 5,
+                "offset": 979
+            },
+            "end": {
+                "line": 39,
+                "col": 24,
+                "offset": 998
+            },
+            "extra": {
+                "message": "Detected Flask app with debug=True. Do not deploy to production with this flag enabled as it will leak sensitive information. Instead, consider using Flask configuration variables or setting 'debug' using system environment variables.",
+                "metadata": {
+                    "cwe": [
+                        "CWE-489: Active Debug Code"
+                    ],
+                    "owasp": "A06:2017 - Security Misconfiguration",
+                    "references": [
+                        "https://labs.detectify.com/2015/10/02/how-patreon-got-hacked-publicly-exposed-werkzeug-debugger/"
+                    ],
+                    "category": "security",
+                    "technology": [
+                        "flask"
+                    ],
+                    "subcategory": [
+                        "vuln"
+                    ],
+                    "likelihood": "HIGH",
+                    "impact": "MEDIUM",
+                    "confidence": "HIGH",
+                    "license": "Semgrep Rules License v1.0. For more details, visit semgrep.dev/legal/rules-license",
+                    "vulnerability_class": [
+                        "Active Debug Code"
+                    ],
+                    "source": "https://semgrep.dev/r/python.flask.security.audit.debug-enabled.debug-enabled",
+                    "shortlink": "https://sg.run/dKrd"
+                },
+                "severity": "WARNING",
+                "fingerprint": "requires login",
+                "lines": "requires login",
+                "validation_state": "NO_VALIDATOR",
+                "engine_kind": "OSS"
+            }
+        }
+    ],
+    "errors": [],
+    "paths": {
+        "scanned": [
+            "semgrep_automation.py",
+            "semgrep_results.json",
+            "vuln_app.py",
+            "vulnsds.py"
+        ]
+    },
+    "skipped_rules": []
+}
