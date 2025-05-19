@@ -3,7 +3,7 @@ import sys
 import os
 from semgrep_to_html import *
 
-def run_semgrep(target_path, ruleset="auto", json_file="semgrep_results.json"):
+def run_semgrep(target_path, ruleset="auto", json_file="semgrep_results.json", output_file="semgrep_report.html"):
     if not os.path.exists(target_path):
         print(f"[✗] Error: Path '{target_path}' does not exist.")
         return
@@ -35,10 +35,10 @@ if __name__ == "__main__":
     target_path = input("Enter file or directory path to scan (default: '.'): ").strip() or "."
     ruleset = input("Enter Semgrep ruleset (default: 'auto'): ").strip() or "auto"
     json_file = input("Enter JSON filename (default: 'semgrep_results.json'): ").strip() or "semgrep_results.json"
-
-    run_semgrep(target_path, ruleset, json_file)
-    
     output_file = input("Enter the output HTML filename (default: semgrep_report.html): ").strip() or "semgrep_report.html"
+
+    run_semgrep(target_path, ruleset, json_file, output_file)
+    
 
     generate_semgrep_report(json_file, output_file)
 
