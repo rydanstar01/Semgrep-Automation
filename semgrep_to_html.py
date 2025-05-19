@@ -251,16 +251,12 @@ def generate_pdf_html(df):
 
 
 def generate_pdf_report(df):
-    choice = input("Generate PDF version without Impact and Likelihood? (y/N): ").strip().lower()
-    if choice != "y":
-        return
-
-    filename = input("Enter PDF output filename (default: semgrep_normal_report.pdf): ").strip()
-    filename = filename or "semgrep_normal_report.pdf"
+    pdf_filename = input("Enter PDF output filename (default: semgrep_normal_report.pdf): ").strip()
+    pdf_filename = pdf_filename or "semgrep_normal_report.pdf"
 
     pdf_html = generate_pdf_html(df)
-    HTML(string=pdf_html).write_pdf(filename)
-    print(f"✅ PDF report saved as '{filename}'")
+    HTML(string=pdf_html).write_pdf(pdf_filename)
+    print(f"✅ PDF report saved as '{pdf_filename}'")
 
 
 

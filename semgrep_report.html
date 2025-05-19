@@ -32,7 +32,7 @@
 </head>
 <body>
     <h2>📄 Semgrep HTML Report</h2>
-    <p><strong>Total Findings:</strong> 13</p>
+    <p><strong>Total Findings:</strong> 20</p>
     <p><strong>Severity Labels:</strong>
         <span style="background-color: darkred; color: white; padding: 2px 6px;">🟥 Critical</span> |
         <span style="background-color: red; color: white; padding: 2px 6px;">🟥 High</span> |
@@ -62,7 +62,7 @@
             <td>vuln_app.py</td>
             <td>15:5</td>
             <td style="background-color: darkred; color: white;; width: 3%; min-width: 50px;">CRITICAL</td>
-            <td><pre>requires login</pre></td>
+            <td><pre>os.system("ping -c 1 " + host)</pre></td>
             <td>Found user-controlled data used in a system call. This could allow a malicious actor to execute commands. Use the 'subprocess' module instead, which is easier to use without accidentally exposing a command injection vulnerability.</td>
             <td>HIGH</td>
             <td>HIGH</td>
@@ -73,11 +73,57 @@
             <td>https://semgrep.dev/r/python.lang.security.dangerous-system-call.dangerous-system-call</td>
             <td>python</td>
         </tr><tr>
+            <td>python.flask.db.generic-sql-flask.generic-sql-flask</td>
+            <td>vuln_app.py</td>
+            <td>25:20</td>
+            <td style="background-color: darkred; color: white;; width: 3%; min-width: 50px;">CRITICAL</td>
+            <td><pre>cursor.execute(query)</pre></td>
+            <td>Untrusted input might be used to build a database query, which can lead to a SQL injection vulnerability. An attacker can execute malicious SQL statements and gain unauthorized access to sensitive data, modify, delete data, or execute arbitrary system commands. The driver API has the ability to bind parameters to the query in a safe way. Make sure not to dynamically create SQL queries from user-influenced inputs. If you cannot avoid this, either escape the data properly or create an allowlist to check the value.</td>
+            <td>HIGH</td>
+            <td>HIGH</td>
+            <td>SQL Injection</td>
+            <td>A01:2017 - Injection, A03:2021 - Injection</td>
+            <td>CWE-89: Improper Neutralization of Special Elements used in an SQL Command ('SQL Injection')</td>
+            <td>https://owasp.org/Top10/A03_2021-Injection</td>
+            <td>https://semgrep.dev/r/python.flask.db.generic-sql-flask.generic-sql-flask</td>
+            <td>aiomysql, aiopg, db-api, flask, flask-wtf, mssql, mysql, mysql-connector, mysqldb, pep249, postgres, psycopg2, pymssql, pymysql, pyodbc, sql, web, wtforms</td>
+        </tr><tr>
+            <td>python.tars.flask.sql.prestodb.flask-without-url-path-prestodb-sqli.flask-without-url-path-prestodb-sqli</td>
+            <td>vuln_app.py</td>
+            <td>25:5</td>
+            <td style="background-color: darkred; color: white;; width: 3%; min-width: 50px;">CRITICAL</td>
+            <td><pre>cursor.execute(query)</pre></td>
+            <td>Untrusted input might be used to build a database query, which can lead to a SQL injection vulnerability. An attacker can execute malicious SQL statements and gain unauthorized access to sensitive data, modify, delete data, or execute arbitrary system commands. To prevent this vulnerability, use prepared statements that do not concatenate user-controllable strings and use parameterized queries where SQL commands and user data are strictly separated. Also, consider using an object-relational (ORM) framework to operate with safer abstractions.</td>
+            <td>HIGH</td>
+            <td>HIGH</td>
+            <td>SQL Injection</td>
+            <td>A01:2017 - Injection, A03:2021 - Injection</td>
+            <td>CWE-89: Improper Neutralization of Special Elements used in an SQL Command ('SQL Injection')</td>
+            <td>https://owasp.org/Top10/A03_2021-Injection</td>
+            <td>https://semgrep.dev/r/python.tars.flask.sql.prestodb.flask-without-url-path-prestodb-sqli.flask-without-url-path-prestodb-sqli</td>
+            <td>flask, flask-wtf, prestodb, python, web, wtforms</td>
+        </tr><tr>
+            <td>python.tars.flask.sql.prestodb.flask-prestodb-sqli.flask-prestodb-sqli</td>
+            <td>vuln_app.py</td>
+            <td>25:5</td>
+            <td style="background-color: darkred; color: white;; width: 3%; min-width: 50px;">CRITICAL</td>
+            <td><pre>cursor.execute(query)</pre></td>
+            <td>Untrusted input might be used to build a database query, which can lead to a SQL injection vulnerability. An attacker can execute malicious SQL statements and gain unauthorized access to sensitive data, modify, delete data, or execute arbitrary system commands. To prevent this vulnerability, use prepared statements that do not concatenate user-controllable strings and use parameterized queries where SQL commands and user data are strictly separated. Also, consider using an object-relational (ORM) framework to operate with safer abstractions.</td>
+            <td>HIGH</td>
+            <td>HIGH</td>
+            <td>SQL Injection</td>
+            <td>A01:2017 - Injection, A03:2021 - Injection</td>
+            <td>CWE-89: Improper Neutralization of Special Elements used in an SQL Command ('SQL Injection')</td>
+            <td>https://owasp.org/Top10/A03_2021-Injection</td>
+            <td>https://semgrep.dev/r/python.tars.flask.sql.prestodb.flask-prestodb-sqli.flask-prestodb-sqli</td>
+            <td>flask, flask-wtf, prestodb, python, web, wtforms</td>
+        </tr><tr>
             <td>python.django.security.injection.command.command-injection-os-system.command-injection-os-system</td>
             <td>vuln_app.py</td>
             <td>14:5</td>
             <td style="background-color: red; color: white;; width: 3%; min-width: 50px;">HIGH</td>
-            <td><pre>requires login</pre></td>
+            <td><pre>host = request.args.get("host")
+    os.system("ping -c 1 " + host)</pre></td>
             <td>Request data detected in os.system. This could be vulnerable to a command injection and should be avoided. If this must be done, use the 'subprocess' module instead and pass the arguments as a list. See https://owasp.org/www-community/attacks/Command_Injection for more information.</td>
             <td>HIGH</td>
             <td>MEDIUM</td>
@@ -88,71 +134,11 @@
             <td>https://semgrep.dev/r/python.django.security.injection.command.command-injection-os-system.command-injection-os-system</td>
             <td>django</td>
         </tr><tr>
-            <td>python.flask.security.injection.os-system-injection.os-system-injection</td>
-            <td>vuln_app.py</td>
-            <td>15:5</td>
-            <td style="background-color: red; color: white;; width: 3%; min-width: 50px;">HIGH</td>
-            <td><pre>requires login</pre></td>
-            <td>User data detected in os.system. This could be vulnerable to a command injection and should be avoided. If this must be done, use the 'subprocess' module instead and pass the arguments as a list.</td>
-            <td>HIGH</td>
-            <td>MEDIUM</td>
-            <td>Command Injection</td>
-            <td>A01:2017 - Injection, A03:2021 - Injection</td>
-            <td>CWE-78: Improper Neutralization of Special Elements used in an OS Command ('OS Command Injection')</td>
-            <td>https://owasp.org/www-community/attacks/Command_Injection</td>
-            <td>https://semgrep.dev/r/python.flask.security.injection.os-system-injection.os-system-injection</td>
-            <td>flask</td>
-        </tr><tr>
-            <td>python.flask.security.audit.directly-returned-format-string.directly-returned-format-string</td>
-            <td>vuln_app.py</td>
-            <td>16:5</td>
-            <td style="background-color: red; color: white;; width: 3%; min-width: 50px;">HIGH</td>
-            <td><pre>requires login</pre></td>
-            <td>Detected Flask route directly returning a formatted string. This is subject to cross-site scripting if user input can reach the string. Consider using the template engine instead and rendering pages with 'render_template()'.</td>
-            <td>MEDIUM</td>
-            <td>HIGH</td>
-            <td>Cross-Site-Scripting (XSS)</td>
-            <td>A07:2017 - Cross-Site Scripting (XSS), A03:2021 - Injection</td>
-            <td>CWE-79: Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting')</td>
-            <td>https://owasp.org/Top10/A03_2021-Injection</td>
-            <td>https://semgrep.dev/r/python.flask.security.audit.directly-returned-format-string.directly-returned-format-string</td>
-            <td>flask</td>
-        </tr><tr>
-            <td>python.django.security.injection.sql.sql-injection-using-db-cursor-execute.sql-injection-db-cursor-execute</td>
-            <td>vuln_app.py</td>
-            <td>21:5</td>
-            <td style="background-color: red; color: white;; width: 3%; min-width: 50px;">HIGH</td>
-            <td><pre>requires login</pre></td>
-            <td>User-controlled data from a request is passed to 'execute()'. This could lead to a SQL injection and therefore protected information could be leaked. Instead, use django's QuerySets, which are built with query parameterization and therefore not vulnerable to sql injection. For example, you could use Entry.objects.filter(date=2006).</td>
-            <td>HIGH</td>
-            <td>MEDIUM</td>
-            <td>SQL Injection</td>
-            <td>A01:2017 - Injection, A03:2021 - Injection</td>
-            <td>CWE-89: Improper Neutralization of Special Elements used in an SQL Command ('SQL Injection')</td>
-            <td>https://docs.djangoproject.com/en/3.0/topics/security/#sql-injection-protection</td>
-            <td>https://semgrep.dev/r/python.django.security.injection.sql.sql-injection-using-db-cursor-execute.sql-injection-db-cursor-execute</td>
-            <td>django</td>
-        </tr><tr>
-            <td>python.flask.security.injection.subprocess-injection.subprocess-injection</td>
-            <td>vuln_app.py</td>
-            <td>34:14</td>
-            <td style="background-color: red; color: white;; width: 3%; min-width: 50px;">HIGH</td>
-            <td><pre>requires login</pre></td>
-            <td>Detected user input entering a subprocess call unsafely. This could result in a command injection vulnerability. An attacker could use this vulnerability to execute arbitrary commands on the host, which allows them to download malware, scan sensitive data, or run any command they wish on the server. Do not let users choose the command to run. In general, prefer to use Python API versions of system commands. If you must use subprocess, use a dictionary to allowlist a set of commands.</td>
-            <td>MEDIUM</td>
-            <td>HIGH</td>
-            <td>Command Injection</td>
-            <td>A01:2017 - Injection, A03:2021 - Injection</td>
-            <td>CWE-78: Improper Neutralization of Special Elements used in an OS Command ('OS Command Injection')</td>
-            <td>https://semgrep.dev/docs/cheat-sheets/python-command-injection/</td>
-            <td>https://semgrep.dev/r/python.flask.security.injection.subprocess-injection.subprocess-injection</td>
-            <td>flask</td>
-        </tr><tr>
             <td>python.lang.security.dangerous-subprocess-use.dangerous-subprocess-use</td>
             <td>vuln_app.py</td>
             <td>34:38</td>
             <td style="background-color: red; color: white;; width: 3%; min-width: 50px;">HIGH</td>
-            <td><pre>requires login</pre></td>
+            <td><pre>output = subprocess.check_output(command, shell=True)</pre></td>
             <td>Detected subprocess function 'check_output' with user controlled data. A malicious actor could leverage this to perform command injection. You may consider using 'shlex.escape()'.</td>
             <td>HIGH</td>
             <td>MEDIUM</td>
@@ -163,11 +149,41 @@
             <td>https://semgrep.dev/r/python.lang.security.dangerous-subprocess-use.dangerous-subprocess-use</td>
             <td>python</td>
         </tr><tr>
+            <td>python.flask.os.tainted-os-command-stdlib-flask-secure-default.tainted-os-command-stdlib-flask-secure-default</td>
+            <td>vuln_app.py</td>
+            <td>34:38</td>
+            <td style="background-color: red; color: white;; width: 3%; min-width: 50px;">HIGH</td>
+            <td><pre>output = subprocess.check_output(command, shell=True)</pre></td>
+            <td>Untrusted input might be injected into a command executed by the application, which can lead to a command injection vulnerability. An attacker can execute arbitrary commands, potentially gaining complete control of the system. To prevent this vulnerability, avoid executing OS commands with user input. If this is unavoidable, validate and sanitize the input, and use safe methods for executing the commands. Untrusted input in a command can lead to command injection, allowing attackers to execute arbitrary commands and gain control of the system. To prevent this: 1. Avoid direct command execution: Don't run OS commands with user input directly. 2. Validate and sanitize input: Ensure input is safe by removing or escaping dangerous characters. 3. (preferred) Use safe methods: Use subprocess.run without shell=True to safely execute commands, as it doesn't call a system shell by default. If shell=True is necessary, properly quote and escape all input to prevent shell injection. This is a secure by default approach.</td>
+            <td>HIGH</td>
+            <td>MEDIUM</td>
+            <td>Command Injection</td>
+            <td>A01:2017 - Injection, A03:2021 - Injection</td>
+            <td>CWE-78: Improper Neutralization of Special Elements used in an OS Command ('OS Command Injection')</td>
+            <td>https://docs.python.org/3/library/os.html, https://docs.python.org/3/library/subprocess.html#using-the-subprocess-module, https://owasp.org/Top10/A03_2021-Injection, https://semgrep.dev/docs/cheat-sheets/python-command-injection/, https://stackless.readthedocs.io/en/v2.7.16-slp/library/commands.html</td>
+            <td>https://semgrep.dev/r/python.flask.os.tainted-os-command-stdlib-flask-secure-default.tainted-os-command-stdlib-flask-secure-default</td>
+            <td>flask, flask-wtf, stdlib, stdlib2, stdlib3, subprocess, web, wtforms</td>
+        </tr><tr>
+            <td>python.flask.security.injection.subprocess-injection.subprocess-injection</td>
+            <td>vuln_app.py</td>
+            <td>34:14</td>
+            <td style="background-color: red; color: white;; width: 3%; min-width: 50px;">HIGH</td>
+            <td><pre>output = subprocess.check_output(command, shell=True)</pre></td>
+            <td>Detected user input entering a subprocess call unsafely. This could result in a command injection vulnerability. An attacker could use this vulnerability to execute arbitrary commands on the host, which allows them to download malware, scan sensitive data, or run any command they wish on the server. Do not let users choose the command to run. In general, prefer to use Python API versions of system commands. If you must use subprocess, use a dictionary to allowlist a set of commands.</td>
+            <td>MEDIUM</td>
+            <td>HIGH</td>
+            <td>Command Injection</td>
+            <td>A01:2017 - Injection, A03:2021 - Injection</td>
+            <td>CWE-78: Improper Neutralization of Special Elements used in an OS Command ('OS Command Injection')</td>
+            <td>https://semgrep.dev/docs/cheat-sheets/python-command-injection/</td>
+            <td>https://semgrep.dev/r/python.flask.security.injection.subprocess-injection.subprocess-injection</td>
+            <td>flask</td>
+        </tr><tr>
             <td>python.flask.security.audit.debug-enabled.debug-enabled</td>
             <td>vuln_app.py</td>
             <td>39:5</td>
             <td style="background-color: red; color: white;; width: 3%; min-width: 50px;">HIGH</td>
-            <td><pre>requires login</pre></td>
+            <td><pre>app.run(debug=True)</pre></td>
             <td>Detected Flask app with debug=True. Do not deploy to production with this flag enabled as it will leak sensitive information. Instead, consider using Flask configuration variables or setting 'debug' using system environment variables.</td>
             <td>MEDIUM</td>
             <td>HIGH</td>
@@ -178,41 +194,90 @@
             <td>https://semgrep.dev/r/python.flask.security.audit.debug-enabled.debug-enabled</td>
             <td>flask</td>
         </tr><tr>
-            <td>python.flask.security.injection.tainted-sql-string.tainted-sql-string</td>
+            <td>python.django.security.injection.sql.sql-injection-using-db-cursor-execute.sql-injection-db-cursor-execute</td>
             <td>vuln_app.py</td>
-            <td>24:13</td>
-            <td style="background-color: orange;; width: 3%; min-width: 50px;">MEDIUM</td>
-            <td><pre>requires login</pre></td>
-            <td>Detected user input used to manually construct a SQL string. This is usually bad practice because manual construction could accidentally result in a SQL injection. An attacker could use a SQL injection to steal or modify contents of the database. Instead, use a parameterized query which is available by default in most database engines. Alternatively, consider using an object-relational mapper (ORM) such as SQLAlchemy which will protect your queries.</td>
-            <td>MEDIUM</td>
-            <td>MEDIUM</td>
-            <td>Improper Validation</td>
-            <td>A01:2017 - Injection, A03:2021 - Injection</td>
-            <td>CWE-704: Incorrect Type Conversion or Cast</td>
-            <td>https://docs.sqlalchemy.org/en/14/core/tutorial.html#using-textual-sql, https://www.tutorialspoint.com/sqlalchemy/sqlalchemy_quick_guide.htm, https://docs.sqlalchemy.org/en/14/core/tutorial.html#using-more-specific-text-with-table-expression-literal-column-and-expression-column</td>
-            <td>https://semgrep.dev/r/python.flask.security.injection.tainted-sql-string.tainted-sql-string</td>
-            <td>sqlalchemy, flask</td>
-        </tr><tr>
-            <td>python.lang.security.audit.formatted-sql-query.formatted-sql-query</td>
-            <td>vuln_app.py</td>
-            <td>25:5</td>
-            <td style="background-color: orange;; width: 3%; min-width: 50px;">MEDIUM</td>
-            <td><pre>requires login</pre></td>
-            <td>Detected possible formatted SQL query. Use parameterized queries instead.</td>
+            <td>21:5</td>
+            <td style="background-color: red; color: white;; width: 3%; min-width: 50px;">HIGH</td>
+            <td><pre>username = request.form.get("username")
+    conn = sqlite3.connect("users.db")
+    cursor = conn.cursor()
+    query = f"SELECT  FROM users WHERE username = '{username}'"
+    cursor.execute(query)</pre></td>
+            <td>User-controlled data from a request is passed to 'execute()'. This could lead to a SQL injection and therefore protected information could be leaked. Instead, use django's QuerySets, which are built with query parameterization and therefore not vulnerable to sql injection. For example, you could use Entry.objects.filter(date=2006).</td>
             <td>HIGH</td>
-            <td>LOW</td>
+            <td>MEDIUM</td>
             <td>SQL Injection</td>
             <td>A01:2017 - Injection, A03:2021 - Injection</td>
             <td>CWE-89: Improper Neutralization of Special Elements used in an SQL Command ('SQL Injection')</td>
-            <td>https://stackoverflow.com/questions/775296/mysql-parameterized-queries</td>
-            <td>https://semgrep.dev/r/python.lang.security.audit.formatted-sql-query.formatted-sql-query</td>
-            <td>python</td>
+            <td>https://docs.djangoproject.com/en/3.0/topics/security/#sql-injection-protection</td>
+            <td>https://semgrep.dev/r/python.django.security.injection.sql.sql-injection-using-db-cursor-execute.sql-injection-db-cursor-execute</td>
+            <td>django</td>
+        </tr><tr>
+            <td>python.flask.security.audit.directly-returned-format-string.directly-returned-format-string</td>
+            <td>vuln_app.py</td>
+            <td>16:5</td>
+            <td style="background-color: red; color: white;; width: 3%; min-width: 50px;">HIGH</td>
+            <td><pre>return f"Pinging {host}..."</pre></td>
+            <td>Detected Flask route directly returning a formatted string. This is subject to cross-site scripting if user input can reach the string. Consider using the template engine instead and rendering pages with 'render_template()'.</td>
+            <td>MEDIUM</td>
+            <td>HIGH</td>
+            <td>Cross-Site-Scripting (XSS)</td>
+            <td>A07:2017 - Cross-Site Scripting (XSS), A03:2021 - Injection</td>
+            <td>CWE-79: Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting')</td>
+            <td>https://owasp.org/Top10/A03_2021-Injection</td>
+            <td>https://semgrep.dev/r/python.flask.security.audit.directly-returned-format-string.directly-returned-format-string</td>
+            <td>flask</td>
+        </tr><tr>
+            <td>python.flask.os.tainted-os-command-stdlib-flask.tainted-os-command-stdlib-flask</td>
+            <td>vuln_app.py</td>
+            <td>15:15</td>
+            <td style="background-color: red; color: white;; width: 3%; min-width: 50px;">HIGH</td>
+            <td><pre>os.system("ping -c 1 " + host)</pre></td>
+            <td>Untrusted input might be injected into a command executed by the application, which can lead to a command injection vulnerability. An attacker can execute arbitrary commands, potentially gaining complete control of the system. To prevent this vulnerability, avoid executing OS commands with user input. If this is unavoidable, validate and sanitize the input, and use safe methods for executing the commands.</td>
+            <td>HIGH</td>
+            <td>MEDIUM</td>
+            <td>Command Injection</td>
+            <td>A01:2017 - Injection, A03:2021 - Injection</td>
+            <td>CWE-78: Improper Neutralization of Special Elements used in an OS Command ('OS Command Injection')</td>
+            <td>https://docs.python.org/3/library/os.html, https://docs.python.org/3/library/subprocess.html#subprocess.Popen, https://owasp.org/Top10/A03_2021-Injection, https://semgrep.dev/docs/cheat-sheets/python-command-injection/, https://stackless.readthedocs.io/en/v2.7.16-slp/library/commands.html</td>
+            <td>https://semgrep.dev/r/python.flask.os.tainted-os-command-stdlib-flask.tainted-os-command-stdlib-flask</td>
+            <td>commands, flask, flask-wtf, os, popen2, stdlib, stdlib2, stdlib3, subprocess, web, wtforms</td>
+        </tr><tr>
+            <td>python.flask.file.tainted-path-traversal-stdlib-flask.tainted-path-traversal-stdlib-flask</td>
+            <td>vuln_app.py</td>
+            <td>15:15</td>
+            <td style="background-color: red; color: white;; width: 3%; min-width: 50px;">HIGH</td>
+            <td><pre>os.system("ping -c 1 " + host)</pre></td>
+            <td>The application builds a file path from potentially untrusted data, which can lead to a path traversal vulnerability. An attacker can manipulate the path which the application uses to access files. If the application does not validate user input and sanitize file paths, sensitive files such as configuration or user data can be accessed, potentially creating or overwriting files. In Flask apps, consider using the Werkzeug util werkzeug.utils.secure_filename() to sanitize paths and filenames.</td>
+            <td>HIGH</td>
+            <td>MEDIUM</td>
+            <td>Path Traversal</td>
+            <td>A01:2021 - Broken Access Control, A05:2017 - Broken Access Control</td>
+            <td>CWE-22: Improper Limitation of a Pathname to a Restricted Directory ('Path Traversal')</td>
+            <td>https://flask.palletsprojects.com/en/2.3.x/patterns/fileuploads/, https://owasp.org/Top10/A01_2021-Broken_Access_Control, https://owasp.org/www-community/attacks/Path_Traversal, https://portswigger.net/web-security/file-path-traversal, https://werkzeug.palletsprojects.com/en/3.0.x/utils/#werkzeug.utils.secure_filename</td>
+            <td>https://semgrep.dev/r/python.flask.file.tainted-path-traversal-stdlib-flask.tainted-path-traversal-stdlib-flask</td>
+            <td>codecs, fileaccess, fileinput, flask, flask-wtf, io, linecache, os, shutil, stdlib, stdlib2, stdlib3, tempfile, web, wtforms</td>
+        </tr><tr>
+            <td>python.flask.security.injection.os-system-injection.os-system-injection</td>
+            <td>vuln_app.py</td>
+            <td>15:5</td>
+            <td style="background-color: red; color: white;; width: 3%; min-width: 50px;">HIGH</td>
+            <td><pre>os.system("ping -c 1 " + host)</pre></td>
+            <td>User data detected in os.system. This could be vulnerable to a command injection and should be avoided. If this must be done, use the 'subprocess' module instead and pass the arguments as a list.</td>
+            <td>HIGH</td>
+            <td>MEDIUM</td>
+            <td>Command Injection</td>
+            <td>A01:2017 - Injection, A03:2021 - Injection</td>
+            <td>CWE-78: Improper Neutralization of Special Elements used in an OS Command ('OS Command Injection')</td>
+            <td>https://owasp.org/www-community/attacks/Command_Injection</td>
+            <td>https://semgrep.dev/r/python.flask.security.injection.os-system-injection.os-system-injection</td>
+            <td>flask</td>
         </tr><tr>
             <td>python.sqlalchemy.security.sqlalchemy-execute-raw-query.sqlalchemy-execute-raw-query</td>
             <td>vuln_app.py</td>
             <td>25:5</td>
             <td style="background-color: orange;; width: 3%; min-width: 50px;">MEDIUM</td>
-            <td><pre>requires login</pre></td>
+            <td><pre>cursor.execute(query)</pre></td>
             <td>Avoiding SQL string concatenation: untrusted input concatenated with raw SQL query can result in SQL Injection. In order to execute raw query safely, prepared statement should be used. SQLAlchemy provides TextualSQL to easily used prepared statement with named parameters. For complex SQL composition, use SQL Expression Language or Schema Definition Language. In most cases, SQLAlchemy ORM will be a better option.</td>
             <td>HIGH</td>
             <td>LOW</td>
@@ -227,7 +292,7 @@
             <td>vuln_app.py</td>
             <td>34:53</td>
             <td style="background-color: orange;; width: 3%; min-width: 50px;">MEDIUM</td>
-            <td><pre>requires login</pre></td>
+            <td><pre>output = subprocess.check_output(command, shell=True)</pre></td>
             <td>Found 'subprocess' function 'check_output' with 'shell=True'. This is dangerous because this call will spawn the command using a shell process. Doing so propagates current shell settings and variables, which makes it much easier for a malicious actor to execute commands. Use 'shell=False' instead.</td>
             <td>LOW</td>
             <td>HIGH</td>
@@ -238,11 +303,56 @@
             <td>https://semgrep.dev/r/python.lang.security.audit.subprocess-shell-true.subprocess-shell-true</td>
             <td>python</td>
         </tr><tr>
+            <td>python.flask.security.injection.tainted-sql-string.tainted-sql-string</td>
+            <td>vuln_app.py</td>
+            <td>24:13</td>
+            <td style="background-color: orange;; width: 3%; min-width: 50px;">MEDIUM</td>
+            <td><pre>query = f"SELECT  FROM users WHERE username = '{username}'"</pre></td>
+            <td>Detected user input used to manually construct a SQL string. This is usually bad practice because manual construction could accidentally result in a SQL injection. An attacker could use a SQL injection to steal or modify contents of the database. Instead, use a parameterized query which is available by default in most database engines. Alternatively, consider using an object-relational mapper (ORM) such as SQLAlchemy which will protect your queries.</td>
+            <td>MEDIUM</td>
+            <td>MEDIUM</td>
+            <td>Improper Validation</td>
+            <td>A01:2017 - Injection, A03:2021 - Injection</td>
+            <td>CWE-704: Incorrect Type Conversion or Cast</td>
+            <td>https://docs.sqlalchemy.org/en/14/core/tutorial.html#using-textual-sql, https://www.tutorialspoint.com/sqlalchemy/sqlalchemy_quick_guide.htm, https://docs.sqlalchemy.org/en/14/core/tutorial.html#using-more-specific-text-with-table-expression-literal-column-and-expression-column</td>
+            <td>https://semgrep.dev/r/python.flask.security.injection.tainted-sql-string.tainted-sql-string</td>
+            <td>sqlalchemy, flask</td>
+        </tr><tr>
+            <td>python.lang.security.audit.formatted-sql-query.formatted-sql-query</td>
+            <td>vuln_app.py</td>
+            <td>25:5</td>
+            <td style="background-color: orange;; width: 3%; min-width: 50px;">MEDIUM</td>
+            <td><pre>cursor.execute(query)</pre></td>
+            <td>Detected possible formatted SQL query. Use parameterized queries instead.</td>
+            <td>HIGH</td>
+            <td>LOW</td>
+            <td>SQL Injection</td>
+            <td>A01:2017 - Injection, A03:2021 - Injection</td>
+            <td>CWE-89: Improper Neutralization of Special Elements used in an SQL Command ('SQL Injection')</td>
+            <td>https://stackoverflow.com/questions/775296/mysql-parameterized-queries</td>
+            <td>https://semgrep.dev/r/python.lang.security.audit.formatted-sql-query.formatted-sql-query</td>
+            <td>python</td>
+        </tr><tr>
+            <td>python.flask.debug.debug-flask.active-debug-code-flask</td>
+            <td>vuln_app.py</td>
+            <td>39:5</td>
+            <td style="background-color: yellow;; width: 3%; min-width: 50px;">LOW</td>
+            <td><pre>app.run(debug=True)</pre></td>
+            <td>The application is running debug code or has debug mode enabled. This may expose sensitive information, like stack traces and environment variables, to attackers. It may also modify application behavior, potentially enabling attackers to bypass restrictions. To remediate this finding, ensure that the application's debug code and debug mode are disabled or removed from the production environment.</td>
+            <td>MEDIUM</td>
+            <td>LOW</td>
+            <td>Active Debug Code</td>
+            <td>Unknown</td>
+            <td>CWE-489: Active Debug Code</td>
+            <td>https://flask.palletsprojects.com/en/3.0.x/debugging/</td>
+            <td>https://semgrep.dev/r/python.flask.debug.debug-flask.active-debug-code-flask</td>
+            <td>flask, python</td>
+        </tr><tr>
             <td>python.django.security.injection.tainted-sql-string.tainted-sql-string</td>
             <td>vuln_app.py</td>
             <td>24:13</td>
             <td style="background-color: yellow;; width: 3%; min-width: 50px;">LOW</td>
-            <td><pre>requires login</pre></td>
+            <td><pre>query = f"SELECT  FROM users WHERE username = '{username}'"</pre></td>
             <td>Detected user input used to manually construct a SQL string. This is usually bad practice because manual construction could accidentally result in a SQL injection. An attacker could use a SQL injection to steal or modify contents of the database. Instead, use a parameterized query which is available by default in most database engines. Alternatively, consider using the Django object-relational mappers (ORM) instead of raw SQL queries.</td>
             <td>LOW</td>
             <td>MEDIUM</td>
